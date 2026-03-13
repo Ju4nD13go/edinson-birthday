@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>¡Feliz Cumpleaños Edinson! 🎂</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet" />
+    <!-- Web3Forms no requiere SDK externo, solo tu Access Key -->
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --pink: #ff6eb4;
+            --purple: #a855f7;
+            --gold: #fbbf24;
+            --cyan: #06b6d4;
+            --bg: #0d0018;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* ── CANVAS FOR PARTICLES ── */
+        #particles {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── BALLOONS ── */
+        .balloons-wrap {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -180px;
+            width: 60px;
+            animation: floatUp linear infinite;
+        }
+
+        .balloon svg {
+            width: 100%;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .4));
+        }
+
+        .balloon .string {
+            display: block;
+            width: 2px;
+            height: 60px;
+            background: rgba(255, 255, 255, .35);
+            margin: 0 auto;
+            border-radius: 50%;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(-3deg);
+                opacity: 0;
+            }
+
+            5% {
+                opacity: 1;
+            }
+
+            50% {
+                transform: translateY(-50vh) rotate(3deg);
+            }
+
+            95% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(-3deg);
+                opacity: 0;
+            }
+        }
+
+        /* ── CONFETTI ── */
+        .confetti-piece {
+            position: fixed;
+            top: -20px;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            animation: confettiFall linear forwards;
+            z-index: 1;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ── MAIN CONTENT ── */
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem 1rem;
+            max-width: 700px;
+            width: 100%;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: #fff;
+            font-size: .85rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: .45rem 1.4rem;
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(168, 85, 247, .5)
+            }
+
+            50% {
+                box-shadow: 0 0 0 14px rgba(168, 85, 247, 0)
+            }
+        }
+
+        h1.hero-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 10vw, 6rem);
+            background: linear-gradient(135deg, var(--gold), var(--pink), var(--purple), var(--cyan));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+            line-height: 1.1;
+            margin-bottom: .5rem;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        h2.subtitle {
+            font-size: clamp(1.1rem, 4vw, 1.7rem);
+            color: rgba(255, 255, 255, .75);
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+        }
+
+        h2.subtitle span {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* ── EMOJI ROW ── */
+        .emoji-row {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .emoji-row span {
+            display: inline-block;
+            animation: bounce 1.4s ease-in-out infinite;
+        }
+
+        .emoji-row span:nth-child(2) {
+            animation-delay: .2s;
+        }
+
+        .emoji-row span:nth-child(3) {
+            animation-delay: .4s;
+        }
+
+        .emoji-row span:nth-child(4) {
+            animation-delay: .6s;
+        }
+
+        .emoji-row span:nth-child(5) {
+            animation-delay: .8s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-14px) scale(1.15);
+            }
+        }
+
+        /* ── CARD FLIP SECTION ── */
+        .card-scene {
+            width: 340px;
+            height: 420px;
+            perspective: 1000px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform .9s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        .card-scene.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        /* FRONT */
+        .card-front {
+            background: linear-gradient(145deg, #1a0040, #2d0060, #1a0040);
+            border: 1.5px solid rgba(168, 85, 247, .4);
+            box-shadow: 0 0 40px rgba(168, 85, 247, .25), inset 0 0 60px rgba(168, 85, 247, .07);
+        }
+
+        .card-front .gift-icon {
+            font-size: 5rem;
+            margin-bottom: .8rem;
+            animation: wiggle 2s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+
+            0%,
+            100% {
+                transform: rotate(-5deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(5deg) scale(1.1);
+            }
+        }
+
+        .card-front p {
+            color: rgba(255, 255, 255, .7);
+            font-size: 1rem;
+            margin-bottom: 1.8rem;
+            text-align: center;
+        }
+
+        /* BUTTON */
+        .btn-click {
+            position: relative;
+            padding: .85rem 2.2rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            box-shadow: 0 6px 24px rgba(168, 85, 247, .5);
+            transition: transform .2s, box-shadow .2s;
+            overflow: hidden;
+            letter-spacing: .5px;
+        }
+
+        .btn-click::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            opacity: 0;
+            transition: opacity .4s;
+            border-radius: inherit;
+        }
+
+        .btn-click:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 12px 32px rgba(168, 85, 247, .6);
+        }
+
+        .btn-click:hover::before {
+            opacity: 1;
+        }
+
+        .btn-click span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* BACK */
+        .card-back {
+            background: linear-gradient(145deg, #0a2a00, #0d3d00, #0a2a00);
+            border: 1.5px solid rgba(251, 191, 36, .45);
+            box-shadow: 0 0 40px rgba(251, 191, 36, .2), inset 0 0 60px rgba(251, 191, 36, .05);
+            transform: rotateY(180deg);
+            gap: 1rem;
+        }
+
+        .coupon-badge {
+            background: linear-gradient(135deg, var(--gold), #f59e0b);
+            color: #000;
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: .3rem 1rem;
+            border-radius: 999px;
+        }
+
+        .coupon-amount {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(251, 191, 36, .5);
+        }
+
+        .coupon-amount small {
+            font-size: 1.3rem;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .coupon-msg {
+            color: rgba(255, 255, 255, .82);
+            font-size: .95rem;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            border: none;
+            border-top: 1.5px dashed rgba(251, 191, 36, .4);
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 1.5px dashed rgba(251, 191, 36, .4);
+        }
+
+        .divider::before {
+            left: -7px;
+        }
+
+        .divider::after {
+            right: -7px;
+        }
+
+        /* EMAIL FORM */
+        .email-form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: .65rem;
+        }
+
+        .email-form label {
+            font-size: .82rem;
+            color: rgba(255, 255, 255, .55);
+            text-align: left;
+            letter-spacing: .5px;
+        }
+
+        .email-form input[type="email"] {
+            width: 100%;
+            padding: .75rem 1rem;
+            border-radius: 12px;
+            border: 1.5px solid rgba(251, 191, 36, .35);
+            background: rgba(255, 255, 255, .06);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-size: .95rem;
+            outline: none;
+            transition: border-color .3s, box-shadow .3s;
+        }
+
+        .email-form input[type="email"]:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, .2);
+        }
+
+        .email-form input[type="email"]::placeholder {
+            color: rgba(255, 255, 255, .3);
+        }
+
+        .btn-claim {
+            padding: .75rem;
+            border-radius: 12px;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #000;
+            background: linear-gradient(135deg, var(--gold), #f59e0b);
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+            box-shadow: 0 4px 16px rgba(251, 191, 36, .4);
+        }
+
+        .btn-claim:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(251, 191, 36, .5);
+        }
+
+        /* ── SUCCESS MESSAGE ── */
+        #success-msg {
+            display: none;
+            color: #4ade80;
+            font-size: .9rem;
+            font-weight: 600;
+            text-align: center;
+            margin-top: .5rem;
+            animation: fadeInUp .5s ease forwards;
+        }
+
+        #error-msg {
+            display: none;
+            color: #f87171;
+            font-size: .85rem;
+            font-weight: 600;
+            text-align: center;
+            margin-top: .5rem;
+            animation: fadeInUp .5s ease forwards;
+        }
+
+        .btn-claim:disabled {
+            cursor: not-allowed;
+        }
+
+        .btn-claim.loading {
+            opacity: .75;
+            position: relative;
+        }
+
+        .btn-claim.loading::after {
+            content: '';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(0,0,0,.3);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin .7s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ── FOOTER MSG ── */
+        .footer-msg {
+            color: rgba(255, 255, 255, .4);
+            font-size: .82rem;
+            margin-top: 1rem;
+        }
+
+        /* ── STARS BG ── */
+        .stars {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: #fff;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: .2;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.4);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- STARS -->
+    <div class="stars" id="stars"></div>
+
+    <!-- BALLOONS -->
+    <div class="balloons-wrap" id="balloons"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+        <div class="badge">🎂 Felicidades Edinson Dios te bendiga</div>
+
+        <h1 class="hero-name">¡Feliz Cumpleaños<br>Edinson Daniel! 🎉</h1>
+
+        <h2 class="subtitle">Hoy es tu día, <span>Edinson</span> — ¡celébralo a lo grande!</h2>
+
+        <div class="emoji-row">
+            <span>🎈</span><span>🎁</span><span>🎂</span><span>✨</span><span>🥳</span>
+        </div>
+
+        <!-- CARD FLIP -->
+        <div class="card-scene" id="cardScene">
+            <div class="card-inner" id="cardInner">
+
+                <!-- FRONT -->
+                <div class="card-front">
+                    <div class="gift-icon">🎁</div>
+                    <p>Tenemos una <strong style="color:#fff;">sorpresa especial</strong><br>para ti en tu día — ¡no te
+                        la pierdas!</p>
+                    <button class="btn-click" id="btnFlip" onclick="flipCard()">
+                        <span>🎊 Click Aquí</span>
+                    </button>
+                </div>
+
+                <!-- BACK -->
+                <div class="card-back">
+                    <div class="coupon-badge">🏆 Premio Especial</div>
+
+                    <div class="coupon-amount">
+                        <small>$</small>100.000
+                    </div>
+
+                    <p class="coupon-msg">
+                        🎉 ¡Te ganaste un <strong style="color:var(--gold);">Cupón de $100.000 pesos!</strong><br>
+                        Para reclamarlo, ingresa tu correo electrónico.
+                    </p>
+
+                    <hr class="divider" />
+
+                    <form class="email-form" onsubmit="claimCoupon(event)">
+                        <label>📧 Tu correo electrónico</label>
+                        <input type="email" id="emailInput" placeholder="ejemplo@correo.com" required />
+                        <button type="submit" class="btn-claim">🎁 Reclamar Cupón</button>
+                    </form>
+
+                    <p id="success-msg">✅ ¡Cupón enviado a tu correo! ¡Disfrútalo, Edinson! 🎊</p>
+                    <p id="error-msg"></p>
+                </div>
+
+            </div>
+        </div>
+
+        <p class="footer-msg">Con todo el cariño — que tengas un día increíble 💜</p>
+    </div>
+
+    <script>
+        /* ── STARS ── */
+        (function createStars() {
+            const wrap = document.getElementById('stars');
+            for (let i = 0; i < 120; i++) {
+                const s = document.createElement('div');
+                s.classList.add('star');
+                const size = Math.random() * 2.5 + .5;
+                s.style.cssText = `
+        width:${size}px; height:${size}px;
+        top:${Math.random() * 100}%;
+        left:${Math.random() * 100}%;
+        animation-duration:${Math.random() * 4 + 2}s;
+        animation-delay:${Math.random() * 5}s;
+      `;
+                wrap.appendChild(s);
+            }
+        })();
+
+        /* ── BALLOONS ── */
+        const balloonColors = [
+            ['#ff6eb4', '#ff4fa3'], ['#a855f7', '#9333ea'],
+            ['#fbbf24', '#f59e0b'], ['#06b6d4', '#0891b2'],
+            ['#f87171', '#ef4444'], ['#34d399', '#10b981'],
+        ];
+
+        function makeBalloon() {
+            const wrap = document.getElementById('balloons');
+            const b = document.createElement('div');
+            b.classList.add('balloon');
+            const [c1, c2] = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            const size = Math.random() * 30 + 50;
+            const dur = Math.random() * 8 + 9;
+            b.style.cssText = `
+      left:${Math.random() * 100}%;
+      width:${size}px;
+      animation-duration:${dur}s;
+      animation-delay:${Math.random() * 6}s;
+    `;
+            b.innerHTML = `
+      <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bg${Date.now()}" cx="35%" cy="30%">
+            <stop offset="0%" stop-color="#fff" stop-opacity=".4"/>
+            <stop offset="100%" stop-color="${c1}"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="50" cy="55" rx="46" ry="52" fill="url(#bg${Date.now()})"/>
+        <ellipse cx="50" cy="55" rx="46" ry="52" fill="none" stroke="${c2}" stroke-width="1.5" opacity=".4"/>
+        <circle cx="38" cy="34" r="10" fill="#fff" opacity=".18"/>
+        <polygon points="44,107 50,100 56,107" fill="${c1}"/>
+        <line x1="50" y1="107" x2="50" y2="126" stroke="${c2}" stroke-width="1.5"/>
+      </svg>
+      <span class="string"></span>
+    `;
+            wrap.appendChild(b);
+            setTimeout(() => b.remove(), (dur + 6) * 1000);
+        }
+
+        for (let i = 0; i < 12; i++) setTimeout(makeBalloon, i * 600);
+        setInterval(makeBalloon, 1800);
+
+        /* ── CONFETTI ── */
+        const confettiColors = ['#ff6eb4', '#fbbf24', '#a855f7', '#34d399', '#06b6d4', '#f87171', '#fff'];
+
+        function spawnConfetti(count = 60) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const c = document.createElement('div');
+                    c.classList.add('confetti-piece');
+                    const isCircle = Math.random() > .5;
+                    c.style.cssText = `
+          left:${Math.random() * 100}vw;
+          top:-20px;
+          width:${Math.random() * 10 + 5}px;
+          height:${Math.random() * 10 + 5}px;
+          background:${confettiColors[Math.floor(Math.random() * confettiColors.length)]};
+          border-radius:${isCircle ? '50%' : '2px'};
+          animation-duration:${Math.random() * 2.5 + 2}s;
+          animation-delay:${Math.random() * .6}s;
+        `;
+                    document.body.appendChild(c);
+                    setTimeout(() => c.remove(), 4000);
+                }, i * 40);
+            }
+        }
+
+        spawnConfetti(50);
+
+        /* ── CARD FLIP ── */
+        function flipCard() {
+            document.getElementById('cardScene').classList.add('flipped');
+            spawnConfetti(80);
+        }
+
+        /* ── CLAIM COUPON con Web3Forms ── */
+        async function claimCoupon(e) {
+            e.preventDefault();
+
+            const email      = document.getElementById('emailInput').value;
+            const btnClaim   = document.querySelector('.btn-claim');
+            const successMsg = document.getElementById('success-msg');
+            const errorMsg   = document.getElementById('error-msg');
+
+            // Reset mensajes previos
+            successMsg.style.display = 'none';
+            errorMsg.style.display   = 'none';
+
+            // Estado cargando
+            btnClaim.disabled = true;
+            btnClaim.classList.add('loading');
+            btnClaim.textContent = 'Enviando...';
+
+            // ── REEMPLAZA ESTE VALOR CON TU ACCESS KEY DE WEB3FORMS ──
+            // Consíguela gratis en: https://web3forms.com
+            const ACCESS_KEY = 'b5153d1e-e429-4583-b27d-6daf0a40f69d';
+
+            const payload = {
+                access_key : ACCESS_KEY,
+                subject    : '🎁 Nuevo cupón reclamado - Cumpleaños Edinson',
+                from_name  : 'Página de Cumpleaños Edinson',
+                email      : email,
+                message    : `El usuario ${email} reclamó el cupón de $100.000 pesos en la página de cumpleaños de Edinson Banguera.`,
+                replyto    : email,
+            };
+
+            try {
+                const res  = await fetch('https://api.web3forms.com/submit', {
+                    method  : 'POST',
+                    headers : { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body    : JSON.stringify(payload),
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    successMsg.style.display = 'block';
+                    spawnConfetti(100);
+                    document.getElementById('emailInput').value = '';
+                    btnClaim.textContent = '✅ ¡Enviado!';
+                } else {
+                    throw new Error(data.message || 'Error desconocido');
+                }
+            } catch (err) {
+                console.error('Web3Forms error:', err);
+                errorMsg.textContent = '❌ Hubo un error al enviar. Inténtalo de nuevo.';
+                errorMsg.style.display = 'block';
+                btnClaim.disabled = false;
+                btnClaim.classList.remove('loading');
+                btnClaim.textContent = '🎁 Reclamar Cupón';
+            }
+        }
+    </script>
+</body>
+
+</html>
